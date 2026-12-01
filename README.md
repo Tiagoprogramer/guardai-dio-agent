@@ -117,7 +117,31 @@ guardai-dio-agent/
 │   ├── app_vulneravel.py                     Login de laboratório vulnerável a SQL Injection
 │   ├── app.py                                Login corrigido com consulta parametrizada
 │   └── CENARIOS_TESTE.md                     Cenários de AppSec e servidor Ubuntu testados
+├── images/                                   Prints dos testes práticos e análises do agente
 └── docs/
     ├── glossary.md                           Glossário de termos
     └── youcom-mcp.md                         Como conectar a busca do You.com
 ```
+
+---
+
+## 📸 Evidências dos Testes em Laboratório
+
+### 1. Teste Prático no Terminal Ubuntu (Vulnerável vs. Corrigido)
+![Teste no Terminal](images/01-teste-terminal-sql-injection.png)
+
+### 2. Análise AppSec do `lab/app_vulneravel.py` com GuardAI
+![Diagnóstico SQL Injection](images/02-analise-app-vulneravel-diagnostico.png)
+![Relatório Padronizado GuardAI](images/03-analise-app-vulneravel-relatorio.png)
+![Orientação de Remediação](images/04-analise-app-vulneravel-remediacao.png)
+
+### 3. Nova Varredura Confirmando a Correção em `lab/app.py`
+![Revalidação App Corrigido](images/05-revalidacao-app-corrigido.png)
+![Relatório Final Pós-Correção](images/06-revalidacao-relatorio-final.png)
+
+### 4. Comparação: Chat Genérico vs. GuardAI (Contexto Antes de Agir)
+Sem a skill especializada, um chat genérico já despeja comandos de firewall/SSH sem conhecer o ambiente:
+![Chat Genérico sem Contexto](images/07-comparacao-chat-generico.png)
+
+Com a skill `vulnerability-analysis`, o **GuardAI** investiga portas, acesso e isolamento antes de recomendar qualquer comando:
+![GuardAI Perguntando Contexto](images/08-guardai-contexto-infraestrutura.png)
